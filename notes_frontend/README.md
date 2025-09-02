@@ -1,82 +1,49 @@
-# Lightweight React Template for KAVIA
+# Simple Notes - React + Supabase
 
-This project provides a minimal React template with a clean, modern UI and minimal dependencies.
+A lightweight, modern notes app UI built with React and vanilla CSS, persisting data to Supabase.
 
 ## Features
 
-- **Lightweight**: No heavy UI frameworks - uses only vanilla CSS and React
-- **Modern UI**: Clean, responsive design with KAVIA brand styling
-- **Fast**: Minimal dependencies for quick loading times
-- **Simple**: Easy to understand and modify
+- List, create, edit, delete notes
+- Responsive grid layout
+- Minimal, modern styling (no heavy UI frameworks)
+- Dark/Light theme toggle
+- Search notes locally
+- Supabase-backed persistence
 
-## Getting Started
+## Quick start
 
-In the project directory, you can run:
+1) Install dependencies
+   npm install
 
-### `npm start`
+2) Configure environment
+   Copy .env.example to .env and fill in:
+   - REACT_APP_SUPABASE_URL
+   - REACT_APP_SUPABASE_KEY
 
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+3) Create Supabase table (SQL)
+   -- Enable pgcrypto extension if needed for gen_random_uuid()
+   -- create extension if not exists "pgcrypto";
+   create table if not exists notes (
+     id uuid primary key default gen_random_uuid(),
+     title text not null,
+     content text not null,
+     created_at timestamp with time zone default now(),
+     updated_at timestamp with time zone default now()
+   );
+   create index if not exists idx_notes_updated_at on notes(updated_at desc);
 
-### `npm test`
+4) Start the app
+   npm start
+   Open http://localhost:3000
 
-Launches the test runner in interactive watch mode.
+## Notes
 
-### `npm run build`
+- This app uses only the anon public key in the browser. Ensure your Supabase Row Level Security (RLS) policies allow read/write for notes as intended for your use case, e.g. open for demo or restricted per user if you add auth later.
+- Env vars are only read at build time; restart dev server when changing .env.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Scripts
 
-## Customization
-
-### Colors
-
-The main brand colors are defined as CSS variables in `src/App.css`:
-
-```css
-:root {
-  --kavia-orange: #E87A41;
-  --kavia-dark: #1A1A1A;
-  --text-color: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(255, 255, 255, 0.1);
-}
-```
-
-### Components
-
-This template uses pure HTML/CSS components instead of a UI framework. You can find component styles in `src/App.css`. 
-
-Common components include:
-- Buttons (`.btn`, `.btn-large`)
-- Container (`.container`)
-- Navigation (`.navbar`)
-- Typography (`.title`, `.subtitle`, `.description`)
-
-## Learn More
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- npm start
+- npm test
+- npm run build
